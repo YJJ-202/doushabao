@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "豆沙包",
+  "version": "2.3.3",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "description": "豆沙包：侧边栏嵌入豆包聊天框；扩展在后台提供规则注入、隐藏工具协议消息、驱动豆包页面（读取/点击/输入/抓取）。本地桥 127.0.0.1:8765。",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "activeTab",
+    "storage",
+    "alarms",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "豆沙包 — 打开助手侧边栏",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.doubao.com/*"
+      ],
+      "js": [
+        "inject_rule.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.doubao.com/*"
+      ],
+      "js": [
+        "rule_bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://www.doubao.com/*"
+      ],
+      "js": [
+        "frame_driver.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# 本地配置与密钥（含真实 API Key，不要提交）
+agent_config.json
+
+# 运行态历史/对话记录（含账号、密码等隐私信息）
+agent_history.json
+agent_thread.json
+*.sqlite
+*.db
+
+# 日志
+*.log
+
+# 旧备份
+*.bak
+*.bak_*
+*.bak_v*
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 本地截图
+screenshots/
+
+# 系统文件
+.DS_Store
+Thumbs.db

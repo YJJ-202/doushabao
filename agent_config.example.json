@@ -1,0 +1,9 @@
+{
+  "provider": "doubao_web",
+  "base_url": "https://api.agnes-ai.cn/v1",
+  "api_key": "在这里填你的 API Key",
+  "model": "agnes-3.0-flash",
+  "max_steps": 16,
+  "web_thread_url": "https://www.doubao.com/chat/",
+  "web_thread_max_turns": 25
+}

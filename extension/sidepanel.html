@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>豆沙包</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <!-- 侧边栏 = 只放豆包原版聊天框；扩展能力（规则注入/隐藏协议消息/驱动命令通道）仍在后台 -->
+  <iframe id="doubaoFrame" src="about:blank" title="豆包聊天界面" allow="clipboard-read; clipboard-write"></iframe>
+
+  <!-- 豆沙包悬浮标：固定在侧边栏上方居中（不可拖动）；循环播放预渲染的 3D 角色短视频（像 Muse 一样的做法） -->
+  <div id="abBadge" class="ab-badge" title="豆沙包">
+    <div class="ab-orb">
+      <span class="ab-ring"></span>
+      <video id="abMascot" class="ab-mascot" src="assets/mascot_idle.mp4" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video>
+    </div>
+    <div id="abLabel" class="ab-label">豆沙包</div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
